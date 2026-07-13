@@ -62,6 +62,7 @@ const homeHref = `${SITE_BASE}/${locale}/`;
   }
 
   .cta {
+    position: relative;
     font-size: var(--font-caption);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -70,6 +71,19 @@ const homeHref = `${SITE_BASE}/${locale}/`;
     border: 1px solid rgba(212, 165, 116, 0.3);
     border-radius: 999px;
     padding: 8px 16px;
+  }
+
+  /* Extend the tap target to a 44px comfortable height without enlarging
+     the visible pill (WCAG 2.2 §2.5.8). The overlay is transparent and
+     covers the pill's full width, centered vertically. */
+  .cta::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 44px;
   }
 
   .cta:hover {
