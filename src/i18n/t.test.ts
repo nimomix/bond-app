@@ -14,7 +14,7 @@ describe('getStrings', () => {
   });
 
   it('falls back to the English dictionary for an invalid locale', () => {
-    expect(getStrings('fr' as Locale)).toEqual(en);
+    expect(getStrings('fr' as unknown as Locale)).toEqual(en);
   });
 
   it('falls back to the English dictionary for an undefined locale', () => {
