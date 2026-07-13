@@ -46,6 +46,26 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Skip-to-content link: hidden until keyboard focus, then revealed as a
+   pill above the sticky nav. Inherits the gold focus outline above. */
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  inset-inline-start: var(--space-sm);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg);
+  color: var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--gold);
+  transform: translateY(calc(-100% - var(--space-md)));
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 button {
   font: inherit;
   color: inherit;

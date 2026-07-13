@@ -56,6 +56,7 @@ const canonical = `${SITE_URL}/${locale}${pathname}`;
     />
   </head>
   <body>
+    <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
     <Nav locale={locale} pathname={pathname} />
     <main id="main">
       <slot />

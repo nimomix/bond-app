@@ -5,7 +5,8 @@
     "description": "The agreement app for the people who matter most. Make a promise, track it, honor it — all in one place."
   },
   "nav": {
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "skipToContent": "Skip to content"
   },
   "hero": {
     "wordmark": "Bond",
