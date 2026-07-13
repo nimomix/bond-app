@@ -56,7 +56,11 @@ const { src, alt, tilt = 0, glow = false, width = 280 } = Astro.props;
   .phone-frame img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* Real device captures (1206×2622, AR ~0.46) are taller than the frame
+       (AR ~0.49); `cover` would silently crop the status bar / nav. `contain`
+       fits the whole screenshot — any residual gap falls on the #050505 frame
+       and reads as bezel, so no UI is ever clipped. */
+    object-fit: contain;
     border-radius: 28px;
   }
 
