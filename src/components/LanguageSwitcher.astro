@@ -1,5 +1,5 @@
 ---
-import { ENABLE_HEBREW_SWITCHER, SITE_BASE, type Locale } from '../config/site';
+import { ENABLE_HEBREW_SWITCHER, localizedHref, type Locale } from '../config/site';
 import { getStrings } from '../i18n/t';
 
 interface Props {
@@ -10,8 +10,8 @@ interface Props {
 const { locale, pathname } = Astro.props;
 const t = getStrings(locale);
 
-const enHref = `${SITE_BASE}/en${pathname}`;
-const heHref = `${SITE_BASE}/he${pathname}`;
+const enHref = localizedHref('en', pathname);
+const heHref = localizedHref('he', pathname);
 ---
 
 {ENABLE_HEBREW_SWITCHER && (
