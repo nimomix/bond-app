@@ -1,5 +1,5 @@
 ---
-import { SITE_BASE, type Locale } from '../config/site';
+import { localizedHref, type Locale } from '../config/site';
 import { getStrings } from '../i18n/t';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -10,7 +10,7 @@ interface Props {
 
 const { locale, pathname } = Astro.props;
 const t = getStrings(locale);
-const homeHref = `${SITE_BASE}/${locale}/`;
+const homeHref = localizedHref(locale, '/');
 ---
 
 <header class="nav">

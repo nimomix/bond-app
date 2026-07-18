@@ -10,3 +10,12 @@ export const ENABLE_HEBREW_SWITCHER = false;
 export type Locale = 'en' | 'he';
 export const LOCALES: Locale[] = ['en', 'he'];
 export const DEFAULT_LOCALE: Locale = 'en';
+
+/**
+ * Builds a site-relative href for a given locale, e.g. localizedHref('en', '/privacy/')
+ * -> '/bond-app/en/privacy/'. `pathname` must start and end with '/' (site uses
+ * trailingSlash: 'always'), matching what BaseLayout/pages already pass around.
+ */
+export function localizedHref(locale: Locale, pathname: string): string {
+  return `${SITE_BASE}/${locale}${pathname}`;
+}
