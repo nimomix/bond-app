@@ -5,7 +5,7 @@ const heHref = `${SITE_BASE}/he/`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-en-href={enHref} data-he-href={heHref}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,11 +13,12 @@ const heHref = `${SITE_BASE}/he/`;
     <title>Bond</title>
     <link rel="canonical" href={enHref} />
     <meta http-equiv="refresh" content={`0; url=${enHref}`} />
-    <script is:inline define:vars={{ enHref, heHref }}>
+    <script>
+      import { resolveLocaleHref } from '../i18n/detectLocale';
+
+      const { enHref = '', heHref = '' } = document.documentElement.dataset;
       try {
-        const lang = (navigator.language || 'en').toLowerCase();
-        const target = lang.startsWith('he') ? heHref : enHref;
-        location.replace(target);
+        location.replace(resolveLocaleHref(navigator.language, { enHref, heHref }));
       } catch {
         location.replace(enHref);
       }
