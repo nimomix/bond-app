@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npx astro check
       - run: npm run build
+      - run: npm test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
