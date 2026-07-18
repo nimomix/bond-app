@@ -5,8 +5,11 @@ import he from './he.json';
 import type { Locale } from '../config/site';
 
 function collectKeys(value: unknown, prefix = ''): string[] {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+  if (value === null || typeof value !== 'object') {
     return [prefix];
+  }
+  if (Array.isArray(value)) {
+    return value.flatMap((child, index) => collectKeys(child, `${prefix}[${index}]`));
   }
   return Object.entries(value as Record<string, unknown>).flatMap(([key, child]) =>
     collectKeys(child, prefix ? `${prefix}.${key}` : key)
@@ -20,7 +23,7 @@ describe('getStrings', () => {
   });
 
   it('falls back to en for an unknown locale', () => {
-    const unknown = 'fr' as Locale;
+    const unknown = 'fr' as unknown as Locale;
     expect(getStrings(unknown)).toBe(en);
   });
 });
