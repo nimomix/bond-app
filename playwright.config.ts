@@ -32,7 +32,9 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview -- --port 4321',
     url: `${BASE_URL}en/`,
-    reuseExistingServer: !process.env.CI,
+    // Always false: this suite asserts against the *built* output, so it must
+    // never silently attach to a stray dev server already on this port.
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
