@@ -18,6 +18,7 @@ The public marketing site for the Bond app.
 npm install
 npm run dev      # http://localhost:4321/bond-app/
 npm run build    # outputs dist/
+npm run test:smoke  # builds, then checks every route + internal nav/footer link exists in dist/
 ```
 
 ## Localization
