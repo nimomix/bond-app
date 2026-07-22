@@ -8,8 +8,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "npm run test:routes",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:routes": "node --test tests/build-routes.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
