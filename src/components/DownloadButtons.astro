@@ -13,14 +13,28 @@ const t = getStrings(locale);
 ---
 
 <div class:list={["downloads", `align-${align}`]}>
-  <button type="button" class="download" aria-disabled="true" data-comingsoon>
+  <button
+    type="button"
+    class="download"
+    aria-disabled="true"
+    data-comingsoon
+    data-goatcounter-click="cta-appstore"
+    data-goatcounter-title="App Store button"
+  >
     <Apple aria-hidden="true" size={28} />
     <span class="content">
       <span class="hint">{t.comingSoon.comingSoonLabel}</span>
       <span class="store">{t.comingSoon.appStore}</span>
     </span>
   </button>
-  <button type="button" class="download" aria-disabled="true" data-comingsoon>
+  <button
+    type="button"
+    class="download"
+    aria-disabled="true"
+    data-comingsoon
+    data-goatcounter-click="cta-googleplay"
+    data-goatcounter-title="Google Play button"
+  >
     <Smartphone aria-hidden="true" size={28} />
     <span class="content">
       <span class="hint">{t.comingSoon.comingSoonLabel}</span>

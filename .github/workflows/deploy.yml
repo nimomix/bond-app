@@ -26,6 +26,11 @@ jobs:
       - run: npm ci
       - run: npx astro check
       - run: npm run build
+        env:
+          # Set repository variable GOATCOUNTER_CODE (Settings → Secrets and
+          # variables → Actions → Variables) to enable GoatCounter analytics.
+          # Left empty, the build emits no analytics script.
+          PUBLIC_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
