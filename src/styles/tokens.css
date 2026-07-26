@@ -5,8 +5,11 @@
   --border:         #292524;
 
   --text-primary:   #e7e5e4;
-  --text-secondary: #78716c;
-  --text-muted:     #57534e;
+  /* --text-secondary/--text-muted lightened from the iOS values (#78716c / #57534e)
+     to meet WCAG AA 4.5:1 for normal text on --bg. Same hue, adjusted lightness:
+     #7f7772 → 4.50:1, #7e7871 → 4.53:1 (originals were 4.12:1 / 2.59:1). */
+  --text-secondary: #7f7772;
+  --text-muted:     #7e7871;
 
   --gold:           #d4a574;
   --gold-deep:      #b8860b;
