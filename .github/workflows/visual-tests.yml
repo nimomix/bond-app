@@ -13,6 +13,7 @@ jobs:
     # If cost/speed pushes this to ubuntu-latest later, regenerate baselines
     # there first (`npm run test:visual:update`) before switching runners.
     runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
