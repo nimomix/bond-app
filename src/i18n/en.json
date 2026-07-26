@@ -71,7 +71,8 @@
     "googlePlay": "Google Play",
     "comingSoonLabel": "Coming soon",
     "notify": "Want to be notified at launch? ",
-    "notifyLink": "Email us."
+    "notifyLink": "Email us.",
+    "waitlistCta": "Join the waitlist"
   },
   "hero_image_alt": "Bond app showing a 'Dinner Bond' between Nimrod and David, with a 'Bond Signed' confirmation overlay.",
   "footer": {

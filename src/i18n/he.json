@@ -49,7 +49,8 @@
     "googlePlay": "TBD",
     "comingSoonLabel": "TBD",
     "notify": "TBD",
-    "notifyLink": "TBD"
+    "notifyLink": "TBD",
+    "waitlistCta": "TBD"
   },
   "hero_image_alt": "TBD",
   "footer": { "privacy": "פרטיות", "terms": "תנאים", "copyright": "© 2026 Bond", "madeByPrefix": "TBD", "author": "Nimo" },
