@@ -5,8 +5,10 @@
   --border:         #292524;
 
   --text-primary:   #e7e5e4;
-  --text-secondary: #78716c;
-  --text-muted:     #57534e;
+  /* Lightened from iOS ports (#78716c / #57534e) to meet WCAG AA on --bg (#0c0a09):
+     secondary ~7.8:1, muted ~5.4:1 — both clear the 4.5:1 body-copy floor. */
+  --text-secondary: #a8a29e;
+  --text-muted:     #8a8580;
 
   --gold:           #d4a574;
   --gold-deep:      #b8860b;
