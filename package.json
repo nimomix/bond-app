@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:a11y": "astro build && playwright test"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
@@ -18,6 +19,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.62.0",
     "typescript": "^5.9.3"
   }
 }
