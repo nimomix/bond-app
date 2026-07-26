@@ -11,6 +11,9 @@ interface Props {
 const { locale, pathname } = Astro.props;
 const t = getStrings(locale);
 const homeHref = `${SITE_BASE}/${locale}/`;
+// The #coming-soon section only exists on the home page; link to it directly
+// there, but route through the home page on other pages (e.g. legal pages).
+const comingSoonHref = pathname === '/' ? '#coming-soon' : `${homeHref}#coming-soon`;
 ---
 
 <header class="nav">
@@ -19,7 +22,7 @@ const homeHref = `${SITE_BASE}/${locale}/`;
 
     <div class="right">
       <LanguageSwitcher locale={locale} pathname={pathname} />
-      <a href="#coming-soon" class="cta">{t.nav.comingSoon}</a>
+      <a href={comingSoonHref} class="cta">{t.nav.comingSoon}</a>
     </div>
   </div>
 </header>
