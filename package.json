@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test src/**/*.test.js"
+    "test": "node --test"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",

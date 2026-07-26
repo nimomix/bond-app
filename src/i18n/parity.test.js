@@ -9,7 +9,11 @@ const he = JSON.parse(readFileSync(new URL('he.json', import.meta.url)));
 // paths, e.g. { a: { b: 1 }, c: [1, 2] } -> ['a', 'a.b', 'c', 'c[0]', 'c[1]'].
 function collectKeyPaths(value, prefix, out) {
   if (Array.isArray(value)) {
-    value.forEach((item, i) => collectKeyPaths(item, `${prefix}[${i}]`, out));
+    value.forEach((item, i) => {
+      const path = `${prefix}[${i}]`;
+      out.push(path);
+      collectKeyPaths(item, path, out);
+    });
     return out;
   }
   if (value !== null && typeof value === 'object') {
