@@ -14,6 +14,7 @@
     "downloadHint": "TBD"
   },
   "whatIsABond": {
+    "landmarkLabel": "מה זה בונד",
     "eyebrow": "TBD",
     "headline": "TBD",
     "body": ["TBD", "TBD"],
@@ -39,9 +40,10 @@
       { "title": "סנכרון מלא", "body": "TBD", "alt": "TBD" }
     ]
   },
-  "refrain": { "headline": "TBD", "steps": ["TBD", "TBD", "TBD", "TBD"] },
-  "allInOnePlace": { "eyebrow": "TBD", "headline": "TBD", "body": "TBD" },
+  "refrain": { "landmarkLabel": "איך זה עובד", "headline": "TBD", "steps": ["TBD", "TBD", "TBD", "TBD"] },
+  "allInOnePlace": { "landmarkLabel": "הכל במקום אחד", "eyebrow": "TBD", "headline": "TBD", "body": "TBD" },
   "comingSoon": {
+    "landmarkLabel": "בקרוב",
     "eyebrow": "TBD",
     "headline": "TBD",
     "subhead": "TBD",

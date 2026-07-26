@@ -7,7 +7,7 @@ const { locale } = Astro.props;
 const t = getStrings(locale);
 ---
 
-<section class="aiop" aria-label="All in one place">
+<section class="aiop" aria-label={t.allInOnePlace.landmarkLabel}>
   <div class="container aiop-inner">
     <p class="eyebrow">{t.allInOnePlace.eyebrow}</p>
     <h2 id="aiop-headline" class="headline">{t.allInOnePlace.headline}</h2>

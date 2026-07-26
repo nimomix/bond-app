@@ -26,6 +26,8 @@ for (const { path, otherLocale } of PAGES) {
           const s = getComputedStyle(node);
           return {
             isDownloadButton: node.classList.contains('download'),
+            inHero: !!node.closest('.hero'),
+            inComingSoon: !!node.closest('#coming-soon'),
             isLanguageSwitcherLink: !!node.closest('nav.lang'),
             inFooter: !!node.closest('footer'),
             outlineVisible: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0,
@@ -36,9 +38,18 @@ for (const { path, otherLocale } of PAGES) {
       }
 
       // DownloadButtons: Hero's pair, then Coming Soon's pair, never interleaved or out of DOM order.
-      const downloadIndices = visited.map((v, i) => (v.isDownloadButton ? i : -1)).filter((i) => i >= 0);
-      expect(downloadIndices, 'expected the 2 Hero + 2 Coming Soon download buttons').toHaveLength(4);
-      expect(downloadIndices).toEqual([...downloadIndices].sort((a, b) => a - b));
+      const heroDownloadIndices = visited
+        .map((v, i) => (v.isDownloadButton && v.inHero ? i : -1))
+        .filter((i) => i >= 0);
+      const comingSoonDownloadIndices = visited
+        .map((v, i) => (v.isDownloadButton && v.inComingSoon ? i : -1))
+        .filter((i) => i >= 0);
+      expect(heroDownloadIndices, 'expected the Hero section to have 2 download buttons').toHaveLength(2);
+      expect(comingSoonDownloadIndices, 'expected the Coming Soon section to have 2 download buttons').toHaveLength(2);
+      expect(
+        Math.max(...heroDownloadIndices),
+        'expected every Hero download button to precede every Coming Soon download button in tab order'
+      ).toBeLessThan(Math.min(...comingSoonDownloadIndices));
 
       // LanguageSwitcher is gated behind ENABLE_HEBREW_SWITCHER and currently renders nothing;
       // if/when it's enabled, its header instance must precede its footer instance in tab order.

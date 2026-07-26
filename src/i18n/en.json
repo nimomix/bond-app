@@ -14,6 +14,7 @@
     "downloadHint": "Coming soon to iPhone and Android."
   },
   "whatIsABond": {
+    "landmarkLabel": "What is a Bond",
     "eyebrow": "What is a Bond",
     "headline": "A simple agreement, beautifully tracked.",
     "body": [
@@ -55,15 +56,18 @@
     ]
   },
   "refrain": {
+    "landmarkLabel": "How it works",
     "headline": "Make a promise. Track it. Honor it.",
     "steps": ["Create", "Sign", "Track", "Complete"]
   },
   "allInOnePlace": {
+    "landmarkLabel": "All in one place",
     "eyebrow": "All in one place",
     "headline": "Every contract, finally simple.",
     "body": "Bond takes the heavy lifting out of agreements. Send them, track them, follow up, organize them — every contract you've ever made, kept in one place and always within reach."
   },
   "comingSoon": {
+    "landmarkLabel": "Coming soon",
     "eyebrow": "Coming Soon",
     "headline": "Make your first Bond.",
     "subhead": "Coming soon to iPhone. Android shortly after.",
