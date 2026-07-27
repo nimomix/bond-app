@@ -4,3 +4,7 @@ dist
 .astro
 .env
 .env.production
+test-results
+playwright-report
+blob-report
+playwright/.cache
