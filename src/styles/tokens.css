@@ -5,8 +5,15 @@
   --border:         #292524;
 
   --text-primary:   #e7e5e4;
-  --text-secondary: #78716c;
-  --text-muted:     #57534e;
+  /* --text-secondary/--text-muted lightened from the iOS values (#78716c / #57534e)
+     to meet WCAG AA 4.5:1 for normal text. Same warm-gray hue, adjusted lightness.
+     These render on both --bg (#0c0a09) and the lighter --surface (#1c1917, used by
+     BondCard/.term dt), so they must clear 4.5:1 against --surface — the harder case:
+       --text-secondary #8d857f → 4.83:1 on --surface, 5.45:1 on --bg
+       --text-muted     #8a827c → 4.63:1 on --surface, 5.24:1 on --bg
+     (originals were 4.12:1 / 2.59:1 on --bg and failed outright on --surface). */
+  --text-secondary: #8d857f;
+  --text-muted:     #8a827c;
 
   --gold:           #d4a574;
   --gold-deep:      #b8860b;
