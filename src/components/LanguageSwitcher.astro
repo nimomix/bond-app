@@ -1,5 +1,5 @@
 ---
-import { ENABLE_HEBREW_SWITCHER, SITE_BASE, type Locale } from '../config/site';
+import { ENABLE_HEBREW, SITE_BASE, type Locale } from '../config/site';
 import { getStrings } from '../i18n/t';
 
 interface Props {
@@ -14,7 +14,7 @@ const enHref = `${SITE_BASE}/en${pathname}`;
 const heHref = `${SITE_BASE}/he${pathname}`;
 ---
 
-{ENABLE_HEBREW_SWITCHER && (
+{ENABLE_HEBREW && (
   <nav class="lang" aria-label={t.languageSwitcher.switchTo}>
     <a href={enHref} aria-current={locale === 'en' ? 'page' : undefined}>{t.languageSwitcher.en}</a>
     <span aria-hidden="true">·</span>

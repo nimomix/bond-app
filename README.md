@@ -22,7 +22,7 @@ npm run build    # outputs dist/
 
 ## Localization
 
-The site supports English (`/en/`) and Hebrew (`/he/`). The Hebrew translation is partial in v1; the language switcher is gated behind `ENABLE_HEBREW_SWITCHER` in `src/config/site.ts` until full translation lands.
+The site supports English (`/en/`) and Hebrew (`/he/`). The Hebrew translation is still placeholder (`TBD`) in v1, so everything Hebrew is gated behind `ENABLE_HEBREW` in `src/config/site.ts`: no language switcher, no locale-sniffing redirect from `/` to `/he/`, no `he` hreflang, no `/he/` URLs in the sitemap, and the Hebrew pages are `noindex`. The pages still build, so flipping the flag to `true` once `src/i18n/he.json` is translated turns Hebrew back on everywhere.
 
 ## License
 

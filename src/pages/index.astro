@@ -1,7 +1,9 @@
 ---
-import { SITE_BASE } from '../config/site';
+import { ENABLE_HEBREW, SITE_BASE } from '../config/site';
 const enHref = `${SITE_BASE}/en/`;
-const heHref = `${SITE_BASE}/he/`;
+// While Hebrew is off, every visitor goes to /en/ — the /he/ pages are still
+// placeholders, so locale sniffing would drop Israeli visitors onto "TBD".
+const heHref = ENABLE_HEBREW ? `${SITE_BASE}/he/` : enHref;
 ---
 
 <!doctype html>
