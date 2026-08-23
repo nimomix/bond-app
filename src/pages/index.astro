@@ -1,7 +1,8 @@
 ---
-import { SITE_BASE } from '../config/site';
+import { ENABLE_HEBREW_SWITCHER, SITE_BASE } from '../config/site';
 const enHref = `${SITE_BASE}/en/`;
-const heHref = `${SITE_BASE}/he/`;
+// While Hebrew is untranslated, every visitor lands on English — including he-* browsers.
+const heHref = ENABLE_HEBREW_SWITCHER ? `${SITE_BASE}/he/` : enHref;
 ---
 
 <!doctype html>

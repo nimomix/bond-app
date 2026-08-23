@@ -1,7 +1,7 @@
 ---
 // src/layouts/BaseLayout.astro
 import '../styles/global.css';
-import { SITE_NAME, SITE_URL, SITE_BASE, type Locale } from '../config/site';
+import { ENABLE_HEBREW_SWITCHER, SITE_NAME, SITE_URL, SITE_BASE, type Locale } from '../config/site';
 import { getStrings } from '../i18n/t';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -20,6 +20,10 @@ const dir = locale === 'he' ? 'rtl' : 'ltr';
 const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — ${t.site.tagline}`;
 const desc = description ?? t.site.description;
 const canonical = `${SITE_URL}/${locale}${pathname}`;
+
+// Hebrew is still untranslated placeholder copy: keep it out of search results
+// and out of the hreflang cluster until ENABLE_HEBREW_SWITCHER flips on.
+const noindex = locale === 'he' && !ENABLE_HEBREW_SWITCHER;
 ---
 
 <!doctype html>
@@ -31,10 +35,11 @@ const canonical = `${SITE_URL}/${locale}${pathname}`;
     <meta name="theme-color" content="#0c0a09" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={`${SITE_URL}/en${pathname}`} />
-    <link rel="alternate" hreflang="he" href={`${SITE_URL}/he${pathname}`} />
+    {ENABLE_HEBREW_SWITCHER && <link rel="alternate" hreflang="he" href={`${SITE_URL}/he${pathname}`} />}
     <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/en${pathname}`} />
 
     <link rel="icon" type="image/png" sizes="32x32" href={`${SITE_BASE}/brand/favicon-32.png`} />
