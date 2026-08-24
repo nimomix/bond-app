@@ -18,6 +18,22 @@ The public marketing site for the Bond app.
 npm install
 npm run dev      # http://localhost:4321/bond-app/
 npm run build    # outputs dist/
+npm test         # runs the Vitest suite
+```
+
+## Tests
+
+[Vitest](https://vitest.dev/) + Astro's container API render the real components and assert
+on the resulting markup. `tests/` covers the URL layer that the GitHub Pages base path
+(`/bond-app/`) makes easy to get wrong:
+
+- `site-config.test.ts` — `SITE_URL` / `SITE_BASE` stay in sync with `astro.config.mjs`
+- `url-construction.test.ts` — canonical, hreflang, `og:url` and head assets per locale x page
+- `language-switcher.test.ts` — switcher links, with the Hebrew flag both off and on
+
+```bash
+npm test          # one-shot
+npm run test:watch
 ```
 
 ## Localization
