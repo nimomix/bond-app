@@ -59,22 +59,51 @@ describe('dictionary parity', () => {
   });
 });
 
+/**
+ * Known count of untranslated `TBD` leaves in he.json.
+ *
+ * The no-TBD rule is only enforceable on en.json today: he.json is deliberately
+ * untranslated while ENABLE_HEBREW_SWITCHER is off, so asserting it on HE would
+ * fail every CI run. Pinning the backlog keeps the gap enforced in the one
+ * direction that matters — it may only ever go DOWN. When it reaches 0 the gated
+ * assertion below can be un-gated and this constant deleted.
+ */
+const HE_TBD_BACKLOG = 55;
+
 describe('placeholder content', () => {
   const hasTbd = ([, value]: [string, string]) => value.toUpperCase().includes('TBD');
+  const heTbdKeys = Object.entries(flatHe).filter(hasTbd).map(([key]) => key);
 
   it('en.json contains no TBD placeholders', () => {
     expect(Object.entries(flatEn).filter(hasTbd).map(([key]) => key)).toEqual([]);
   });
 
-  // he.json is deliberately unfinished while ENABLE_HEBREW_SWITCHER is off (see
-  // src/config/site.ts). This assertion arms itself the moment the switcher ships,
-  // so Hebrew can never go live with TBD strings in it.
-  it.runIf(ENABLE_HEBREW_SWITCHER)('he.json contains no TBD placeholders', () => {
-    expect(Object.entries(flatHe).filter(hasTbd).map(([key]) => key)).toEqual([]);
+  // Arms itself the moment the switcher ships, so Hebrew can never go live with
+  // TBD strings in it. Until then the backlog test below keeps the gap visible.
+  it.skipIf(!ENABLE_HEBREW_SWITCHER)(
+    'he.json contains no TBD placeholders (gated on ENABLE_HEBREW_SWITCHER)',
+    () => {
+      expect(heTbdKeys).toEqual([]);
+    },
+  );
+
+  it('he.json TBD backlog has not grown', () => {
+    if (heTbdKeys.length > 0) {
+      // Printed on every CI run: the skipped assertion above must not be invisible.
+      console.warn(
+        `[i18n] he.json still has ${heTbdKeys.length}/${Object.keys(flatHe).length} ` +
+          'untranslated TBD leaves; the he.json no-TBD assertion is skipped until ' +
+          'ENABLE_HEBREW_SWITCHER is on.',
+      );
+    }
+    expect(
+      heTbdKeys.length,
+      'he.json TBD count changed — update HE_TBD_BACKLOG (and drop it entirely at 0)',
+    ).toBe(HE_TBD_BACKLOG);
   });
 
   it('every he.json TBD placeholder has a real en.json string behind it', () => {
-    for (const [key] of Object.entries(flatHe).filter(hasTbd)) {
+    for (const key of heTbdKeys) {
       expect(flatEn[key], `missing EN source for untranslated key ${key}`).toBeTruthy();
     }
   });
@@ -96,7 +125,7 @@ describe('getStrings', () => {
   });
 
   it('falls back to English for an unknown locale', () => {
-    expect(getStrings('fr' as Locale)).toBe(en);
+    expect(getStrings('fr' as unknown as Locale)).toBe(en);
     expect(getStrings(undefined as unknown as Locale)).toBe(en);
   });
 });
