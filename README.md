@@ -20,6 +20,18 @@ npm run dev      # http://localhost:4321/bond-app/
 npm run build    # outputs dist/
 ```
 
+## Tests
+
+```bash
+npm test         # builds, then smoke-tests dist/
+```
+
+`tests/build-output.test.js` runs against the built output: it asserts every route and
+the sitemap were emitted, that each internal `href`/`src` resolves to a real file in
+`dist/` (catches base-path drift), that `<html lang>`/`dir` and the canonical/hreflang
+tags are correct per locale, and that the home page's JSON-LD block parses. CI runs it
+after `npm run build`.
+
 ## Localization
 
 The site supports English (`/en/`) and Hebrew (`/he/`). The Hebrew translation is partial in v1; the language switcher is gated behind `ENABLE_HEBREW_SWITCHER` in `src/config/site.ts` until full translation lands.
