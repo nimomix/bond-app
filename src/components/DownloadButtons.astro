@@ -6,27 +6,55 @@ import { Apple, Smartphone } from 'lucide-astro';
 interface Props {
   locale: Locale;
   align?: 'start' | 'center';
+  /**
+   * When set, the badges become real links that scroll to this anchor
+   * (e.g. "#coming-soon", where the notify link lives). When omitted the
+   * badges render as truly-disabled store placeholders with no affordance.
+   */
+  href?: string;
 }
 
-const { locale, align = 'start' } = Astro.props;
+const { locale, align = 'start', href } = Astro.props;
 const t = getStrings(locale);
+const isLink = Boolean(href);
 ---
 
 <div class:list={["downloads", `align-${align}`]}>
-  <button type="button" class="download" aria-disabled="true" data-comingsoon>
-    <Apple aria-hidden="true" size={28} />
-    <span class="content">
-      <span class="hint">{t.comingSoon.comingSoonLabel}</span>
-      <span class="store">{t.comingSoon.appStore}</span>
-    </span>
-  </button>
-  <button type="button" class="download" aria-disabled="true" data-comingsoon>
-    <Smartphone aria-hidden="true" size={28} />
-    <span class="content">
-      <span class="hint">{t.comingSoon.comingSoonLabel}</span>
-      <span class="store">{t.comingSoon.googlePlay}</span>
-    </span>
-  </button>
+  {isLink ? (
+    <>
+      <a href={href} class="download is-link">
+        <Apple aria-hidden="true" size={28} />
+        <span class="content">
+          <span class="hint">{t.comingSoon.comingSoonLabel}</span>
+          <span class="store">{t.comingSoon.appStore}</span>
+        </span>
+      </a>
+      <a href={href} class="download is-link">
+        <Smartphone aria-hidden="true" size={28} />
+        <span class="content">
+          <span class="hint">{t.comingSoon.comingSoonLabel}</span>
+          <span class="store">{t.comingSoon.googlePlay}</span>
+        </span>
+      </a>
+    </>
+  ) : (
+    <>
+      <button type="button" class="download" aria-disabled="true" data-comingsoon>
+        <Apple aria-hidden="true" size={28} />
+        <span class="content">
+          <span class="hint">{t.comingSoon.comingSoonLabel}</span>
+          <span class="store">{t.comingSoon.appStore}</span>
+        </span>
+      </button>
+      <button type="button" class="download" aria-disabled="true" data-comingsoon>
+        <Smartphone aria-hidden="true" size={28} />
+        <span class="content">
+          <span class="hint">{t.comingSoon.comingSoonLabel}</span>
+          <span class="store">{t.comingSoon.googlePlay}</span>
+        </span>
+      </button>
+    </>
+  )}
 </div>
 
 <style>
@@ -48,10 +76,18 @@ const t = getStrings(locale);
     border-radius: var(--corner-md);
     color: var(--text-primary);
     cursor: not-allowed;
+    text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
 
-  .download:hover {
+  /* Only the real, actionable link variant gets the hover affordance.
+     The truly-disabled store badge stays static so it doesn't read as
+     "clickable but forbidden". */
+  .download.is-link {
+    cursor: pointer;
+  }
+
+  .download.is-link:hover {
     border-color: rgba(212, 165, 116, 0.4);
     transform: translateY(-1px);
   }
