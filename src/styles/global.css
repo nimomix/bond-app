@@ -46,6 +46,25 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Skip link: hidden until keyboard-focused, then revealed with the gold ring. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 1000;
+  margin: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--bg);
+  color: var(--gold);
+  border-radius: 6px;
+  font-size: var(--font-body);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 button {
   font: inherit;
   color: inherit;
