@@ -31,8 +31,15 @@ const heHref = `${SITE_BASE}/he${pathname}`;
     color: var(--text-muted);
   }
   .lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* ≥44px comfortable hit area; the extra area is transparent so the
+       visible text/chrome is unchanged (WCAG 2.2 §2.5.8). */
+    min-height: 44px;
+    min-width: 24px;
     color: var(--text-secondary);
-    padding: 4px 6px;
+    padding: 0 8px;
     border-radius: var(--corner-sm);
   }
   .lang a[aria-current="page"] {
