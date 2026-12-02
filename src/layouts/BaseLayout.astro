@@ -53,6 +53,14 @@ const indexable = locale !== 'he' || heIsPublic;
     <link rel="icon" type="image/png" sizes="32x32" href={`${SITE_BASE}/brand/favicon-32.png`} />
     <link rel="apple-touch-icon" sizes="180x180" href={`${SITE_BASE}/brand/favicon-180.png`} />
 
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={`${SITE_BASE}/fonts/FeasiblySingleLine.woff2`}
+      crossorigin
+    />
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
