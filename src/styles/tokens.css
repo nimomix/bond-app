@@ -33,14 +33,17 @@
   --corner-md: 12px;
   --corner-card: 16px;
 
-  /* Type scale (in px, matches Theme.Typography) */
+  /* Type scale — copy tier adapted for the web (iOS point scale reads
+     small in a browser; body/subhead lifted ~2px for legibility).
+     Headline hierarchy (--font-title/-largetitle) kept at Theme.Typography
+     parity so the section headings stay in proportion. */
   --font-largetitle: 42px;
   --font-title:      24px;
-  --font-headline:   15px;
-  --font-body:       14px;
-  --font-caption:    12px;
-  --font-label:      11px;
-  --font-micro:      10px;
+  --font-headline:   17px; /* subhead — was 15px */
+  --font-body:       16px; /* base    — was 14px */
+  --font-caption:    13px; /* was 12px */
+  --font-label:      12px; /* was 11px */
+  --font-micro:      11px; /* was 10px */
 
   /* Web display sizes for marketing-only headlines */
   --font-display-1:  clamp(48px, 7vw, 96px);
