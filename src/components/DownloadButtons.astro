@@ -13,14 +13,14 @@ const t = getStrings(locale);
 ---
 
 <div class:list={["downloads", `align-${align}`]}>
-  <button type="button" class="download" aria-disabled="true" data-comingsoon>
+  <button type="button" class="download" data-comingsoon data-platform="ios">
     <Apple aria-hidden="true" size={28} />
     <span class="content">
       <span class="hint">{t.comingSoon.comingSoonLabel}</span>
       <span class="store">{t.comingSoon.appStore}</span>
     </span>
   </button>
-  <button type="button" class="download" aria-disabled="true" data-comingsoon>
+  <button type="button" class="download" data-comingsoon data-platform="android">
     <Smartphone aria-hidden="true" size={28} />
     <span class="content">
       <span class="hint">{t.comingSoon.comingSoonLabel}</span>
@@ -47,7 +47,7 @@ const t = getStrings(locale);
     border: 1px solid var(--border);
     border-radius: var(--corner-md);
     color: var(--text-primary);
-    cursor: not-allowed;
+    cursor: pointer;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
 
@@ -74,3 +74,29 @@ const t = getStrings(locale);
     font-weight: 500;
   }
 </style>
+
+<script>
+  // The store buttons are pre-launch: instead of opening a store, they scroll
+  // to the waitlist (#coming-soon) and record which platform drew the intent,
+  // giving us demand-per-platform signal. Analytics sinks (added separately)
+  // can listen for the `waitlist-intent` event on document.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.download[data-platform]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const platform = button.dataset.platform ?? 'unknown';
+
+      // Emit the intent so any analytics sink can pick up the platform.
+      document.dispatchEvent(
+        new CustomEvent('waitlist-intent', { detail: { platform } }),
+      );
+
+      const target = document.getElementById('coming-soon');
+      target?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  });
+</script>

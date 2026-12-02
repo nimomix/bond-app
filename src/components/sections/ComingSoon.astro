@@ -26,6 +26,8 @@ const t = getStrings(locale);
 <style>
   .cs {
     padding-block: var(--space-3xl);
+    /* Keep the section clear of the 64px sticky nav when scrolled into view. */
+    scroll-margin-top: 64px;
     text-align: center;
     background:
       radial-gradient(ellipse at center top, rgba(212, 165, 116, 0.06), transparent 60%),
